@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keeping Notes Private — Keep It Local</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html">Keep It Local<em> · Asdale Dynamics, LLC</em></a>
+    <button class="nav-toggle" aria-label="Menu">☰</button>
+    <nav class="site-nav" id="siteNav">
+      <a href="index.html">Home</a>
+      <a href="getting-started.html">Getting Started</a>
+      <a href="threat-model.html">Threat Model</a>
+      <a href="notes.html">Keeping Notes Private</a>
+      <a href="files.html">Keeping Files Private</a>
+      <a href="local-llm.html">Local LLM Chats</a>
+      <a href="tools.html">Tools</a>
+      <a href="glossary.html">Glossary</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrapper">
+  <aside class="sidebar">
+    <h2>Guide</h2>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="getting-started.html">Getting Started</a></li>
+      <li><a href="threat-model.html">Threat Model</a></li>
+      <li><a href="notes.html" class="active">Keeping Notes Private</a></li>
+      <li><a href="files.html">Keeping Files Private</a></li>
+      <li><a href="local-llm.html">Local LLM Chats</a></li>
+      <li><a href="tools.html">Tools</a></li>
+      <li><a href="glossary.html">Glossary</a></li>
+    </ul>
+  </aside>
+
+  <main>
+    <h1>Keeping Notes Private</h1>
+    <p class="lead">Your notes are often your most personal writing — journals, book drafts, study notes, ideas you are not ready to share. Keep them on your devices, encrypted, and offline.</p>
+
+    <h2>Step 1: Choose a local-first notes app</h2>
+    <p>Pick an app that stores your notes in folders and files on your computer, not in the vendor's cloud.</p>
+    <table>
+      <thead><tr><th>App</th><th>Platform</th><th>Why it fits</th><th>Cost</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Obsidian</strong></td><td>Win, Mac, Linux, iOS, Android</td><td>Your notes are plain Markdown files in a folder you choose. No account required. Local by default; sync is optional and off by default.</td><td>Free for personal use</td></tr>
+        <tr><td><strong>Logseq</strong></td><td>Win, Mac, Linux, iOS, Android</td><td>Local-first, Markdown and Org-mode files, privacy-focused, no tracking.</td><td>Free, open source</td></tr>
+        <tr><td><strong>Joplin</strong></td><td>Win, Mac, Linux, iOS, Android</td><td>Notes stored locally; end-to-end encrypted sync optional (you choose where).</td><td>Free, open source</td></tr>
+        <tr><td><strong>Standard Notes</strong></td><td>Win, Mac, Linux, iOS, Android</td><td>End-to-end encrypted; works offline; local apps available.</td><td>Free tier; paid for advanced features</td></tr>
+        <tr><td><strong>CherryTree</strong></td><td>Win, Linux</td><td>Hierarchical notes, optional password encryption per node or whole file.</td><td>Free, open source</td></tr>
+        <tr><td><strong>Trilium Notes</strong></td><td>Win, Mac, Linux</td><td>Self-hostable, local-first, hierarchical notes with encryption options.</td><td>Free, open source</td></tr>
+      </tbody>
+    </table>
+    <div class="callout">
+      <p><strong>Beginner pick:</strong> Start with <strong>Obsidian</strong>. Install it, choose "Create new vault," and save the vault folder on your computer — not in OneDrive, iCloud, Dropbox, or Google Drive.</p>
+    </div>
+
+    <h2>Step 2: Work offline</h2>
+    <ol>
+      <li>Open the app's settings.</li>
+      <li>Find "Sync," "Cloud sync," "Publish," "Obsidian Sync," or similar.</li>
+      <li>Make sure it is <strong>off</strong> or <strong>disconnected</strong>.</li>
+      <li>Create and edit notes while disconnected from Wi-Fi to confirm everything works offline.</li>
+      <li>On mobile, deny the app network permission if your operating system lets you.</li>
+    </ol>
+    <h2>Step 3: Encrypt your notes folder</h2>
+    <p>Even local files can be read by anyone who sits at your unlocked computer or steals it. Encrypt the folder where your notes live.</p>
+
+    <h3>Option A: Encrypted container with VeraCrypt (recommended for beginners)</h3>
+    <p>VeraCrypt creates a single encrypted file (a "container") that acts like a drive. Unlock it with a password, put your notes inside, then lock it again.</p>
+    <ol>
+      <li>Download VeraCrypt from veracrypt.fr (official site only).</li>
+      <li>Install and open VeraCrypt.</li>
+      <li>Click <strong>Create Volume</strong> → <strong>Create an encrypted file container</strong> → <strong>Standard VeraCrypt volume</strong>.</li>
+      <li>Choose a file location and name, for example <code>MyNotes.hc</code>, stored in your Documents folder.</li>
+      <li>Choose encryption and hash algorithms (the defaults, AES and SHA-512, are fine).</li>
+      <li>Set the container size. Start small (1–2 GB); you can make a bigger one later.</li>
+      <li>Choose a strong password. <strong>Write it on paper and store it safely.</strong> If you lose it, your notes are unrecoverable.</li>
+      <li>Format the container.</li>
+      <li>In VeraCrypt, select a drive letter, click <strong>Select File</strong>, choose your container, then click <strong>Mount</strong> and enter your password.</li>
+      <li>Open Obsidian, create a new vault, and point it at the mounted drive.</li>
+      <li>When you are done writing, <strong>dismount</strong> the container in VeraCrypt. Your notes are now locked inside a single encrypted file.</li>
+    </ol>
+
+    <h3>Option B: Encrypted folder with Cryptomator</h3>
+    <p>Cryptomator encrypts individual files inside a folder and works perfectly offline too. Download Cryptomator from cryptomator.org, create a "vault" on your computer, set a password, and move your notes folder into it. Work with notes through the unlocked vault; lock the vault when you step away.</p>
+
+    <h2>Step 4: Back up your notes locally</h2>
+    <p>Encryption protects privacy; backups protect against accidents. Do both.</p>
+    <ul>
+      <li>Copy your VeraCrypt container (or Cryptomator vault folder) to an external USB drive weekly.</li>
+      <li>Encrypt the USB drive itself if you carry it around (VeraCrypt can encrypt entire drives).</li>
+      <li>Keep one backup somewhere other than your home (a trusted relative, a safe deposit box).</li>
+      <li>Test the backup: once a month, copy the container to a test computer, mount it, and open one note.</li>
+    </ul>
+
+    <h2>Beginner notes-privacy checklist</h2>
+    <div class="checklist">
+      <ul>
+        <li>I chose a local-first notes app (Obsidian, Logseq, Joplin, or similar).</li>
+        <li>My notes folder is NOT inside OneDrive, iCloud, Dropbox, or Google Drive.</li>
+        <li>Cloud sync is turned off in the app.</li>
+        <li>I use the app offline (tried it with Wi-Fi turned off).</li>
+        <li>My notes folder is encrypted (VeraCrypt container or Cryptomator vault).</li>
+        <li>I wrote down my encryption password on paper and stored it safely.</li>
+        <li>I backed up the encrypted container or vault to an external drive.</li>
+        <li>I tested restoring one note from that backup.</li>
+      </ul>
+    </div>
+
+    <p class="print-only">Print this page (Ctrl+P / Cmd+P) to keep the checklist on paper.</p>
+    <p><em>Educational only — not legal or medical advice.</em></p>
+    <p><strong>License:</strong> MIT. Copyright (c) 2026 Asdale Dynamics, LLC. <strong>Published by Asdale Dynamics, LLC.</strong></p>
+  </main>
+</div>
+
+<footer class="site-footer">
+  <p>Keep It Local · A beginner manual for private notes, files, and local LLM chats offline.</p>
+  <p>Written by Dylan Asdale · Published by <strong>Asdale Dynamics, LLC</strong> · MIT License · Copyright (c) 2026 Asdale Dynamics, LLC</p>
+</footer>
+
+<script src="assets/script.js"></script>
+</body>
+</html>

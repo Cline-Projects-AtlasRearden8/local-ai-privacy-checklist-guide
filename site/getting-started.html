@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Getting Started — Keep It Local</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html">Keep It Local<em> · Asdale Dynamics, LLC</em></a>
+    <button class="nav-toggle" aria-label="Menu">☰</button>
+    <nav class="site-nav" id="siteNav">
+      <a href="index.html">Home</a>
+      <a href="getting-started.html">Getting Started</a>
+      <a href="threat-model.html">Threat Model</a>
+      <a href="notes.html">Keeping Notes Private</a>
+      <a href="files.html">Keeping Files Private</a>
+      <a href="local-llm.html">Local LLM Chats</a>
+      <a href="tools.html">Tools</a>
+      <a href="glossary.html">Glossary</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrapper">
+  <aside class="sidebar">
+    <h2>Guide</h2>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="getting-started.html" class="active">Getting Started</a></li>
+      <li><a href="threat-model.html">Threat Model</a></li>
+      <li><a href="notes.html">Keeping Notes Private</a></li>
+      <li><a href="files.html">Keeping Files Private</a></li>
+      <li><a href="local-llm.html">Local LLM Chats</a></li>
+      <li><a href="tools.html">Tools</a></li>
+      <li><a href="glossary.html">Glossary</a></li>
+    </ul>
+  </aside>
+
+  <main>
+    <h1>Getting Started</h1>
+    <p class="lead">Five steps to private, offline notes and chats. You do not need to do everything at once — pick one section and work through it.</p>
+
+    <h2>Step 1: Decide what needs protecting</h2>
+    <p>Make a quick list of the things you want to keep private. Common examples:</p>
+    <ul>
+      <li>Personal journal or therapy-adjacent notes</li>
+      <li>Manuscript drafts and book notes</li>
+      <li>Client or patient-adjacent study notes (education only — never actual patient records)</li>
+      <li>Financial records and tax documents</li>
+      <li>Local LLM chat transcripts that contain personal details</li>
+    </ul>
+    <p>Write the list down on paper or in a local-only note. You are building a system around <em>your</em> list, not someone else's idea of what matters.</p>
+
+    <h2>Step 2: Choose local-first tools</h2>
+    <p>Choose apps that store data on your computer by default and do not require an account to use. See <a href="tools.html">Tools Checklist</a> for recommendations.</p>
+    <p><strong>Good signs:</strong> data stored in a folder you can find, offline mode works, no login screen to open the app, open source.<br>
+    <strong>Yellow flags:</strong> "Sign in to continue," "Sync to the cloud," "Free tier includes AI features," data stored somewhere you cannot see.</p>
+
+    <h2>Step 3: Turn off cloud sync and telemetry</h2>
+    <ol>
+      <li>Open the app's settings.</li>
+      <li>Look for "Sync," "Backup," "Cloud," "Account," "Telemetry," "Usage data," or "Improve the model."</li>
+      <li>Turn those settings off.</li>
+      <li>If the app will not let you turn sync off, choose a different app from <a href="tools.html">Tools Checklist</a>.</li>
+    </ol>
+
+    <h2>Step 4: Encrypt what matters</h2>
+    <p>Encryption scrambles your data so it cannot be read without a key (usually a password). Use it for your notes folder, your file archive, and your local LLM chat database if the app stores it somewhere reachable.</p>
+    <div class="callout">
+      <p><strong>Remember your password.</strong> If you lose it, your data is gone. Write it down on paper and store it somewhere safe — or use a trusted password manager you control locally, such as KeePassXC.</p>
+    </div>
+    <p>See <a href="notes.html">Keeping Notes Private</a> and <a href="files.html">Keeping Files Private</a> for step-by-step encryption instructions using VeraCrypt, Cryptomator, 7-Zip, and age.</p>
+
+    <h2>Step 5: Back up locally</h2>
+    <p>The 3-2-1 rule, simplified for local-only privacy:</p>
+    <ul>
+      <li><strong>3</strong> copies of your data (the original plus two backups)</li>
+      <li><strong>2</strong> different media (your computer and an external USB drive, for example)</li>
+      <li><strong>1</strong> copy kept somewhere else (a trusted family member's house, a safe deposit box)</li>
+    </ul>
+    <p>Encrypt backups before they leave your computer. Test a backup at least once: restore one file and open it.</p>
+
+    <h2>Beginner checklist</h2>
+    <div class="checklist">
+      <ul>
+        <li>I listed what I want to keep private.</li>
+        <li>I chose local-first apps for notes, files, and chats.</li>
+        <li>I turned off cloud sync, accounts, and telemetry in those apps.</li>
+        <li>I set up encryption for my notes and files.</li>
+        <li>I have a written copy of my encryption password stored safely.</li>
+        <li>I backed up my encrypted data to an external drive.</li>
+        <li>I tested restoring one file from that backup.</li>
+      </ul>
+    </div>
+
+    <p class="print-only">Print this page (Ctrl+P / Cmd+P) to keep the checklist on paper.</p>
+
+    <p><em>Educational only — not legal or medical advice.</em></p>
+    <p><strong>License:</strong> MIT. Copyright (c) 2026 Asdale Dynamics, LLC. <strong>Published by Asdale Dynamics, LLC.</strong></p>
+  </main>
+</div>
+
+<footer class="site-footer">
+  <p>Keep It Local · A beginner manual for private notes, files, and local LLM chats offline.</p>
+  <p>Written by Dylan Asdale · Published by <strong>Asdale Dynamics, LLC</strong> · MIT License · Copyright (c) 2026 Asdale Dynamics, LLC</p>
+</footer>
+
+<script src="assets/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Threat Model for Beginners — Keep It Local</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html">Keep It Local<em> · Asdale Dynamics, LLC</em></a>
+    <button class="nav-toggle" aria-label="Menu">☰</button>
+    <nav class="site-nav" id="siteNav">
+      <a href="index.html">Home</a>
+      <a href="getting-started.html">Getting Started</a>
+      <a href="threat-model.html">Threat Model</a>
+      <a href="notes.html">Keeping Notes Private</a>
+      <a href="files.html">Keeping Files Private</a>
+      <a href="local-llm.html">Local LLM Chats</a>
+      <a href="tools.html">Tools</a>
+      <a href="glossary.html">Glossary</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrapper">
+  <aside class="sidebar">
+    <h2>Guide</h2>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="getting-started.html">Getting Started</a></li>
+      <li><a href="threat-model.html" class="active">Threat Model</a></li>
+      <li><a href="notes.html">Keeping Notes Private</a></li>
+      <li><a href="files.html">Keeping Files Private</a></li>
+      <li><a href="local-llm.html">Local LLM Chats</a></li>
+      <li><a href="tools.html">Tools</a></li>
+      <li><a href="glossary.html">Glossary</a></li>
+    </ul>
+  </aside>
+
+  <main>
+    <h1>Threat Modeling for Beginners</h1>
+    <p class="lead">"Private" does not mean the same thing to everyone. A threat model is just a plain-English answer to three questions: What am I protecting? Who might try to see it? What happens if they do?</p>
+
+    <h2>Common threats, explained plainly</h2>
+    <table>
+      <thead><tr><th>Threat</th><th>What it means</th><th>How likely for most beginners</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Cloud snooping</strong></td><td>A company you sync with (Google, Dropbox, Notion, etc.) can technically read your files because they live on the company's servers.</td><td>High, if you use cloud sync</td></tr>
+        <tr><td><strong>Model training</strong></td><td>An AI provider uses your chats to train future models, or human reviewers read them.</td><td>High, if you use cloud AI</td></tr>
+        <tr><td><strong>Device theft or loss</strong></td><td>Your laptop, phone, or USB drive is stolen or left behind.</td><td>Medium</td></tr>
+        <tr><td><strong>Nosy family or coworkers</strong></td><td>Someone opens your laptop and reads your open notes or chats.</td><td>Medium, depends on your household</td></tr>
+        <tr><td><strong>Malware</strong></td><td>A malicious program reads your files or records your screen.</td><td>Low to medium</td></tr>
+        <tr><td><strong>Legal demands</strong></td><td>A subpoena or court order forces a company to hand over your data.</td><td>Low for most people, but real for some</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Three protection levels</h2>
+    <p>Pick the level that matches your situation. You can start at Level 1 and move up later.</p>
+
+    <h3>Level 1: Everyday privacy</h3>
+    <p><em>Good for: general notes, book drafts, personal journals</em></p>
+    <ul>
+      <li>Use local-first apps that store files on your computer.</li>
+      <li>Turn off cloud sync and AI training opt-outs where available.</li>
+      <li>Use a login password on your computer.</li>
+      <li>Lock your screen when you walk away.</li>
+    </ul>
+
+    <h3>Level 2: Strong privacy</h3>
+    <p><em>Good for: manuscript drafts, client-adjacent notes, sensitive finances</em></p>
+    <ul>
+      <li>Everything in Level 1, plus:</li>
+      <li>Encrypt your notes folder and file archive (see <a href="notes.html">Keeping Notes Private</a> and <a href="files.html">Keeping Files Private</a>).</li>
+      <li>Run LLMs locally instead of in the cloud (see <a href="local-llm.html">Keeping Local LLM Chats Private</a>).</li>
+      <li>Back up to an encrypted external drive you control.</li>
+    </ul>
+
+    <h3>Level 3: Maximum practical privacy</h3>
+    <p><em>Good for: high-sensitivity writing, sources, personal safety situations</em></p>
+    <ul>
+      <li>Everything in Level 2, plus:</li>
+      <li>Keep encrypted backups off-site (a trusted person's home or a safe deposit box).</li>
+      <li>Use an air-gapped computer (never connected to the internet) for your most sensitive writing.</li>
+      <li>Use full-disk encryption on your laptop (BitLocker on Windows, FileVault on macOS, LUKS on Linux).</li>
+    </ul>
+    <div class="callout">
+      <p><strong>Example: Maya's threat model.</strong> Maya is writing a memoir and keeps notes about her family. She is not famous, and nobody is targeting her specifically. Her threat model: her memoir notes and family stories in Obsidian; who might see them — her cloud-sync provider, a laptop thief, her curious teen. She chose Level 2: a local-only Obsidian vault, encrypted with Cryptomator, no cloud sync, a local LLM with Ollama, and weekly backups to an encrypted USB drive in a drawer. That is more than enough for her situation.</p>
+    </div>
+
+    <h2>Beginner threat-model checklist</h2>
+    <div class="checklist">
+      <ul>
+        <li>I wrote down what I want to keep private.</li>
+        <li>I listed who might see it (companies, thieves, family, malware).</li>
+        <li>I picked a protection level: Level 1 / Level 2 / Level 3.</li>
+        <li>If I chose Level 2 or 3, I set up encryption for notes and files.</li>
+        <li>If I chose Level 3, I considered full-disk encryption and off-site backups.</li>
+        <li>I will review this list every six months, or after a big life change.</li>
+      </ul>
+    </div>
+
+    <p class="print-only">Print this page (Ctrl+P / Cmd+P) to keep the checklist on paper.</p>
+    <p><em>Educational only — not legal or medical advice.</em></p>
+    <p><strong>License:</strong> MIT. Copyright (c) 2026 Asdale Dynamics, LLC. <strong>Published by Asdale Dynamics, LLC.</strong></p>
+  </main>
+</div>
+
+<footer class="site-footer">
+  <p>Keep It Local · A beginner manual for private notes, files, and local LLM chats offline.</p>
+  <p>Written by Dylan Asdale · Published by <strong>Asdale Dynamics, LLC</strong> · MIT License · Copyright (c) 2026 Asdale Dynamics, LLC</p>
+</footer>
+
+<script src="assets/script.js"></script>
+</body>
+</html>
